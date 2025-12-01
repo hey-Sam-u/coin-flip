@@ -1,159 +1,196 @@
 // coin-flip script.js — vanilla JS
-const flipBtn = document.getElementById("flipBtn");
-const coin = document.getElementById("coin");
-const resultText = document.getElementById("resultText");
-const cheatBadge = document.getElementById("cheatBadge");
+const flipBtn = document.getElementById('flipBtn');
+const coin = document.getElementById('coin');
+const resultText = document.getElementById('resultText');
+const cheatBadge = document.getElementById('cheatBadge');
 
-let cheat = false;
+let cheat = false; // (old heads cheat flag, preserved)
 let lastTap = 0;
-const DOUBLE_TAP_DELAY = 420; // ms (within 350-450 requirement)
-let touchMoved = false;
-let rotationAcc = 0; // accumulated degrees so animation always rotates forward
-const DURATION = 1000; // animation duration in ms (between 900-1200)
+const DOUBLE_TAP_DELAY = 420; // ms
 
-// double-click desktop
-document.addEventListener("dblclick", (e) => {
-  cheat = true;
-  flashCheatBadge("");
+let touchMoved = false;
+let rotationAcc = 0;
+const DURATION = 1000;
+
+// -------------------------------
+// NEW CHEAT VARIABLES
+// -------------------------------
+let tapCount = 0;
+let headsCheat = false;
+let tailsCheat = false;
+
+// Reset tapCount after timeout window (safety)
+let tapTimeout = null;
+function registerTap() {
+  tapCount++;
+
+  // Clear previous timeout
+  if (tapTimeout) clearTimeout(tapTimeout);
+
+  // After 450ms, reset taps (if user stops tapping)
+  tapTimeout = setTimeout(() => {
+    tapCount = 0;
+  }, 450);
+
+  // Priority: 3 taps → Tails
+  if (tapCount === 3) {
+    tailsCheat = true;
+    headsCheat = false;      // override heads
+    flashCheatBadge('');
+  }
+  // 2 taps → Heads
+  else if (tapCount === 2 && !tailsCheat) {
+    headsCheat = true;
+    flashCheatBadge('');
+  }
+}
+
+// -------------------------------
+// DESKTOP DOUBLE CLICK (still forces Heads)
+// Also counts as 2 taps
+// -------------------------------
+document.addEventListener('dblclick', (e) => {
+  registerTap(); // counts as tap #1
+  registerTap(); // tap #2 → headsCheat
 });
 
-// touch handling (mobile double-tap)
-document.addEventListener(
-  "touchstart",
-  (e) => {
-    touchMoved = false;
-  },
-  { passive: true }
-);
-document.addEventListener(
-  "touchmove",
-  (e) => {
-    touchMoved = true;
-  },
-  { passive: true }
-);
-document.addEventListener(
-  "touchend",
-  (e) => {
-    if (touchMoved) return; // it was a scroll/gesture
-    const now = Date.now();
-    if (now - lastTap < DOUBLE_TAP_DELAY) {
-      cheat = true;
-      flashCheatBadge("");
-    }
-    lastTap = now;
-  },
-  { passive: true }
-);
+// -------------------------------
+// MOBILE TAP HANDLING
+// -------------------------------
+document.addEventListener('touchstart', (e) => { touchMoved = false; }, {passive:true});
+document.addEventListener('touchmove', (e) => { touchMoved = true; }, {passive:true});
+document.addEventListener('touchend', (e) => {
+  if (touchMoved) return;
 
-// keyboard: Enter triggers button when focused (button does this by default), but also allow Enter on document to trigger when button has focus
-flipBtn.addEventListener("keydown", (e) => {
-  if (e.key === "Enter") {
+  const now = Date.now();
+  if (now - lastTap < DOUBLE_TAP_DELAY) {
+    registerTap(); // treat this as a tap sequence
+  } else {
+    // first tap of new sequence
+    tapCount = 1;
+    // reset timeout
+    if (tapTimeout) clearTimeout(tapTimeout);
+    tapTimeout = setTimeout(() => {
+      tapCount = 0;
+    }, 450);
+  }
+
+  lastTap = now;
+}, {passive:true});
+
+// -------------------------------
+// KEYBOARD
+// -------------------------------
+flipBtn.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') {
     e.preventDefault();
     flipBtn.click();
   }
 });
 
-flipBtn.addEventListener("click", () => {
+// -------------------------------
+// FLIP CLICK
+// -------------------------------
+flipBtn.addEventListener('click', () => {
   if (flipBtn.disabled) return;
   flipBtn.disabled = true;
-  resultText.textContent = "";
-  flipBtn.setAttribute("aria-pressed", "true");
+  resultText.textContent = '';
+  flipBtn.setAttribute('aria-pressed','true');
 
-  // determine result at flip start (allowed by spec: midpoint or end)
-  const isCheat = cheat; // snapshot
-  const result = isCheat ? "heads" : Math.random() < 0.5 ? "heads" : "tails";
+  // -----------------------------------
+  // DETERMINE RESULT WITH PRIORITY RULE
+  // -----------------------------------
+  let result;
 
-  // compute final rotation: heads -> 0 (face up), tails -> 180 (flipped)
-  const finalFaceDeg = result === "heads" ? 0 : 180;
-  // add multiple full turns + finalFaceDeg
+  if (tailsCheat) {
+    result = 'tails';
+  }
+  else if (headsCheat || cheat) {
+    // cheat = original double-tap flag you already had
+    result = 'heads';
+  }
+  else {
+    result = Math.random() < 0.5 ? 'heads' : 'tails';
+  }
+
+  const finalFaceDeg = result === 'heads' ? 0 : 180;
   rotationAcc += 360 * 3 + finalFaceDeg;
 
-  // trigger transform with transition for smooth decelerating effect
   coin.style.transition = `transform ${DURATION}ms cubic-bezier(.2,.8,.2,1)`;
-  // apply 3d transform
   coin.style.transform = `rotateY(${rotationAcc}deg)`;
+  coin.setAttribute('aria-label', `Coin flipping...`);
 
-  // small visual: aria-label update
-  coin.setAttribute("aria-label", `Coin flipping...`);
+  // Cheat badge (whichever applied)
+  if (tailsCheat) flashCheatBadge('');
+  else if (headsCheat || cheat) flashCheatBadge('');
 
-  // show small cheat badge if used
-  if (isCheat) flashCheatBadge("");
-
-  // after animation ends
+  // finish animation
   setTimeout(() => {
-    // update faces/aria
-    coin.setAttribute("aria-label", `Coin showing ${result}`);
+    coin.setAttribute('aria-label', `Coin showing ${result}`);
     resultText.textContent = result.charAt(0).toUpperCase() + result.slice(1);
-    if (isCheat) {
-      const note = document.createElement("div");
-      note.className = "note";
-      note.textContent = "";
-      note.style.fontSize = "12px";
-      note.style.color = "#5f6368";
+
+    // small note like your original
+    if (tailsCheat || headsCheat || cheat) {
+      const note = document.createElement('div');
+      note.className = 'note';
+      note.textContent = '';
+      note.style.fontSize = '12px';
+      note.style.color = '#5f6368';
       resultText.appendChild(note);
     }
 
-    // reset
+    // RESET ALL FLAGS
     cheat = false;
-    flipBtn.disabled = false;
-    flipBtn.textContent = "Flip again";
-    flipBtn.setAttribute("aria-pressed", "false");
+    headsCheat = false;
+    tailsCheat = false;
+    tapCount = 0;
 
-    // clear transition to allow incremental rotations next time
-    coin.style.transition = "";
+    flipBtn.disabled = false;
+    flipBtn.textContent = 'Flip again';
+    flipBtn.setAttribute('aria-pressed','false');
+    coin.style.transition = '';
   }, DURATION + 30);
 });
 
-function flashCheatBadge(text = "Heads forced") {
+// -------------------------------
+// CHEAT BADGE POPUP
+// -------------------------------
+function flashCheatBadge(text = ''){
   cheatBadge.textContent = text;
-  cheatBadge.style.opacity = "1";
-  setTimeout(() => {
-    cheatBadge.style.opacity = "0";
-  }, 900);
+  cheatBadge.style.opacity = '1';
+  setTimeout(()=>{ cheatBadge.style.opacity = '0'; }, 900);
 }
 
-// If optional coin images exist (coin-front.png / coin-back.png) — swap faces
-// Detect images at runtime and replace face-inner content
-(function tryLoadImages() {
-  const frontUrl = "coin-front.png";
-  const backUrl = "coin-back.png";
-  // try to load front image
+// -------------------------------
+// OPTIONAL IMAGE LOADING
+// -------------------------------
+(function tryLoadImages(){
+  const frontUrl = 'coin-front.png';
+  const backUrl = 'coin-back.png';
+
   const img = new Image();
   img.onload = () => {
-    const front = coin.querySelector(".face.front");
-    front.innerHTML = "";
-    const i = document.createElement("img");
+    const front = coin.querySelector('.face.front');
+    front.innerHTML = '';
+    const i = document.createElement('img');
     i.src = frontUrl;
-    i.alt = "Heads";
-    i.width = 160;
-    i.height = 160;
-    i.style.width = "100%";
-    i.style.height = "100%";
-    i.style.borderRadius = "50%";
+    i.alt = 'Heads';
+    i.width = 160; i.height = 160; i.style.width = '100%'; i.style.height = '100%'; i.style.borderRadius='50%';
     front.appendChild(i);
 
-    // load back
     const img2 = new Image();
     img2.onload = () => {
-      const back = coin.querySelector(".face.back");
-      back.innerHTML = "";
-      const j = document.createElement("img");
-      j.src = backUrl;
-      j.alt = "Tails";
-      j.width = 160;
-      j.height = 160;
-      j.style.width = "100%";
-      j.style.height = "100%";
-      j.style.borderRadius = "50%";
+      const back = coin.querySelector('.face.back');
+      back.innerHTML = '';
+      const j = document.createElement('img');
+      j.src = backUrl; j.alt = 'Tails'; j.width=160; j.height=160; j.style.width='100%'; j.style.height='100%'; j.style.borderRadius='50%';
       back.appendChild(j);
     };
-    img2.onerror = () => {};
+    img2.onerror = ()=>{};
     img2.src = backUrl;
   };
-  img.onerror = () => {};
+  img.onerror = ()=>{};
   img.src = frontUrl;
 })();
 
-// Ensure focus visuals accessible for keyboard users
-// (No other global listeners needed)
+// accessibility notes
