@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Coin Flip — Google style</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">Google</div>
+    </header>
+
+    <main class="container">
+      <section class="search">
+        <div class="search-box" role="search" aria-label="Search">
+          <button class="icon-btn" aria-hidden="true" tabindex="-1">
+            <!-- magnifier -->
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden
+            >
+              <path
+                d="M21 21l-4.35-4.35"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <circle
+                cx="11"
+                cy="11"
+                r="6"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+          <input
+            id="search"
+            placeholder="flip a coin"
+            autocomplete="off"
+            aria-label="Search"
+          />
+          <div class="right-icons">
+            <button class="icon-btn" aria-label="Voice search">
+              <!-- mic -->
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden
+              >
+                <path
+                  d="M12 1v11"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M19 11a7 7 0 0 1-14 0"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M5 19h14"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </button>
+            <button class="icon-btn" aria-label="Lens search">
+              <!-- lens (grid) -->
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden
+              >
+                <rect
+                  x="3"
+                  y="3"
+                  width="8"
+                  height="8"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+                <rect
+                  x="13"
+                  y="3"
+                  width="8"
+                  height="8"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+                <rect
+                  x="3"
+                  y="13"
+                  width="8"
+                  height="8"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+                <rect
+                  x="13"
+                  y="13"
+                  width="8"
+                  height="8"
+                  stroke="currentColor"
+                  stroke-width="2"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <nav class="tabs" aria-label="search tabs">
+          <a href="#">All</a>
+          <a href="#">News</a>
+          <a href="#">Images</a>
+          <a href="#">Videos</a>
+          <a href="#">Shopping</a>
+          <a href="#">More</a>
+        </nav>
+      </section>
+
+      <section class="card" aria-live="polite">
+        <div class="coin-wrap">
+          <div
+            id="coin"
+            class="coin"
+            role="img"
+            aria-label="Coin showing heads"
+          >
+            <div class="face front" aria-hidden="true">
+              <!-- front face content (CSS or optional image) -->
+              <div class="face-inner">H</div>
+            </div>
+            <div class="face back" aria-hidden="true">
+              <div class="face-inner">T</div>
+            </div>
+          </div>
+          <div id="cheatBadge" class="cheat-badge" aria-hidden="true"></div>
+        </div>
+
+        <div class="result-area">
+          <div id="resultText" class="result">&nbsp;</div>
+          <button id="flipBtn" class="btn" aria-pressed="false">Flip</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+``` ---
