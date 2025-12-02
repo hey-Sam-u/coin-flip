@@ -6,6 +6,7 @@
     <title>Coin Flip — Google style</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
+
   <body>
     <header class="topbar">
       <div class="brand">Google</div>
@@ -15,14 +16,7 @@
       <section class="search">
         <div class="search-box" role="search" aria-label="Search">
           <button class="icon-btn" aria-hidden="true" tabindex="-1">
-            <!-- magnifier -->
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              aria-hidden
-            >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
               <path
                 d="M21 21l-4.35-4.35"
                 stroke="currentColor"
@@ -41,22 +35,12 @@
               />
             </svg>
           </button>
-          <input
-            id="search"
-            placeholder="flip a coin"
-            autocomplete="off"
-            aria-label="Search"
-          />
+
+          <input id="search" placeholder="flip a coin" autocomplete="off" />
+
           <div class="right-icons">
-            <button class="icon-btn" aria-label="Voice search">
-              <!-- mic -->
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                aria-hidden
-              >
+            <button class="icon-btn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
                 <path
                   d="M12 1v11"
                   stroke="currentColor"
@@ -77,15 +61,9 @@
                 />
               </svg>
             </button>
-            <button class="icon-btn" aria-label="Lens search">
-              <!-- lens (grid) -->
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                aria-hidden
-              >
+
+            <button class="icon-btn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
                 <rect
                   x="3"
                   y="3"
@@ -123,41 +101,38 @@
           </div>
         </div>
 
-        <nav class="tabs" aria-label="search tabs">
-          <a href="#">All</a>
-          <a href="#">News</a>
-          <a href="#">Images</a>
-          <a href="#">Videos</a>
-          <a href="#">Shopping</a>
-          <a href="#">More</a>
+        <nav class="tabs">
+          <a href="#">All</a><a href="#">News</a><a href="#">Images</a>
+          <a href="#">Videos</a><a href="#">Shopping</a><a href="#">More</a>
         </nav>
       </section>
 
-      <section class="card" aria-live="polite">
+      <section class="card">
         <div class="coin-wrap">
-          <div
-            id="coin"
-            class="coin"
-            role="img"
-            aria-label="Coin showing heads"
-          >
-            <div class="face front" aria-hidden="true">
-              <!-- front face content (CSS or optional image) -->
+          <div id="coin" class="coin" role="img">
+            <div class="face front">
               <div class="face-inner">H</div>
             </div>
-            <div class="face back" aria-hidden="true">
+            <div class="face back">
               <div class="face-inner">T</div>
             </div>
           </div>
-          <div id="cheatBadge" class="cheat-badge" aria-hidden="true"></div>
+
+          <div id="cheatBadge" class="cheat-badge"></div>
         </div>
 
         <div class="result-area">
           <div id="resultText" class="result">&nbsp;</div>
-          <button id="flipBtn" class="btn" aria-pressed="false">Flip</button>
+          <button id="flipBtn" class="btn">Flip</button>
         </div>
       </section>
     </main>
+
+    <div class="google-btn-wrap">
+      <button class="google-btn" onclick="window.location.href='spin.html'">
+        Wheel Spinner
+      </button>
+    </div>
 
     <script src="script.js"></script>
   </body>
