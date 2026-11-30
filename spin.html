@@ -2,110 +2,66 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Wheel Spinner — Google style</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Number Wheel | Flip Studio</title>
     <link rel="stylesheet" href="spin.css" />
   </head>
   <body>
-    <header class="topbar" role="banner">
-      <div class="topbar-inner">
-        <h1 class="logo" aria-hidden="true">
-          <span class="g-g">G</span><span class="g-o">o</span
-          ><span class="g-o2">o</span> <span class="g-g2">g</span
-          ><span class="g-l">l</span><span class="g-e">e</span>
-        </h1>
-        <nav class="top-links" aria-label="top links">
-          <a href="#" tabindex="-1">Gmail</a>
-          <a href="#" tabindex="-1">Images</a>
-        </nav>
-      </div>
-    </header>
-
-    <main class="page" role="main">
-      <section class="search-area" aria-label="search area">
-        <div class="search-box" role="search">
-          <button class="icon-btn" aria-hidden="true" tabindex="-1">
-            <!-- magnifier -->
-            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                fill="currentColor"
-                d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zM10 14a4 4 0 110-8 4 4 0 010 8z"
-              />
-            </svg>
-          </button>
-
-          <input
-            id="search"
-            type="search"
-            placeholder="spin a wheel"
-            aria-label="search input"
-          />
-
-          <button class="icon-btn mic" aria-hidden="true" tabindex="-1">
-            <!-- mic -->
-            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                fill="currentColor"
-                d="M12 14a3 3 0 003-3V5a3 3 0 10-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 0014 0h-2z"
-              />
-            </svg>
-          </button>
-
-          <button class="icon-btn lens" aria-hidden="true" tabindex="-1">
-            <!-- lens -->
-            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                fill="currentColor"
-                d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 3a7 7 0 110 14 7 7 0 010-14z"
-              />
-            </svg>
-          </button>
+    <main class="container">
+      <section class="search-area" aria-label="Number wheel tool">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.8" cy="10.8" r="6.8"></circle>
+            <path d="m16 16 4.5 4.5"></path>
+          </svg>
+          <span>spin a wheel</span>
+          <span class="clear-search" aria-hidden="true">×</span>
         </div>
-
-        <div class="tabs" role="navigation" aria-label="tabs">
-          <a class="tab active" href="#">All</a>
-          <a class="tab" href="#">Images</a>
-          <a class="tab" href="#">Shopping</a>
-          <a class="tab" href="#">Videos</a>
-          <a class="tab" href="#">News</a>
-          <a class="tab" href="#">More</a>
+        <div class="tabs" role="group" aria-label="Search categories">
+          <span class="tab ai-mode"><span class="ai-spark" aria-hidden="true">✦</span> AI mode</span>
+          <span class="tab active">All</span>
+          <span class="tab">Shopping</span>
+          <span class="tab">Images</span>
+          <span class="tab">Videos</span>
         </div>
       </section>
 
-      <section class="card spinner-card" aria-live="polite">
-        <div class="wheel-wrap">
-          <div id="indicator" class="indicator" aria-hidden="true">▼</div>
+      <section class="game-card" aria-label="Number wheel game">
+        <div class="game-heading">
+          <div>
+            <h1>Number wheel</h1>
+            <p>Give the wheel a spin and get a number from 1 to 6.</p>
+          </div>
+          <div class="game-heading-actions">
+            <a class="tool-link" href="index.html">Coin flip</a>
+            <span class="odds-pill">1 — 6</span>
+          </div>
+        </div>
 
-          <!-- SVG wheel -->
+        <div class="wheel-stage">
+          <div id="indicator" class="indicator" aria-hidden="true"></div>
           <svg
             id="wheel"
             class="wheel"
             viewBox="0 0 200 200"
             role="img"
-            aria-label="Number wheel. Spin to pick a number."
-            tabindex="0"
+            aria-label="Number wheel with six equally sized sections"
           >
-            <!-- slices injected by JS for crisp layout; fallback center circle for safety -->
             <g id="slices"></g>
-            <circle cx="100" cy="100" r="28" class="center-dot" />
+            <circle cx="100" cy="100" r="25" class="center-dot" />
+            <circle cx="100" cy="100" r="7" class="center-core" />
           </svg>
-
-          <!-- transient tap badge -->
-          <div id="tapBadge" class="tap-badge" aria-hidden="true"></div>
         </div>
 
         <div class="controls">
-          <div id="resultText" class="result-text" aria-live="polite"></div>
-          <button id="spinBtn" class="spin-btn" aria-pressed="false">
-            Spin
+          <p id="resultText" class="result-text" aria-live="polite">Ready for a spin?</p>
+          <button id="spinBtn" class="action-button" type="button">
+            <span>Spin the wheel</span><span class="button-arrow" aria-hidden="true">↗</span>
           </button>
         </div>
       </section>
     </main>
-
-    <footer class="footer" role="contentinfo">
-      <div class="container">India • English</div>
-    </footer>
 
     <script src="spin.js"></script>
   </body>

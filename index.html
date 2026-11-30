@@ -2,137 +2,59 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Coin Flip — Google style</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Coin Flip | Flip Studio</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
-
   <body>
-    <header class="topbar">
-      <div class="brand">Google</div>
-    </header>
-
     <main class="container">
-      <section class="search">
-        <div class="search-box" role="search" aria-label="Search">
-          <button class="icon-btn" aria-hidden="true" tabindex="-1">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-              <path
-                d="M21 21l-4.35-4.35"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-              <circle
-                cx="11"
-                cy="11"
-                r="6"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-          </button>
+      <section class="search-area" aria-label="Coin flip tool">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.8" cy="10.8" r="6.8"></circle>
+            <path d="m16 16 4.5 4.5"></path>
+          </svg>
+          <span>flip a coin</span>
+          <span class="clear-search" aria-hidden="true">×</span>
+        </div>
+        <div class="tabs" role="group" aria-label="Search categories">
+          <span class="tab ai-mode"><span class="ai-spark" aria-hidden="true">✦</span> AI mode</span>
+          <span class="tab active">All</span>
+          <span class="tab">Shopping</span>
+          <span class="tab">Images</span>
+          <span class="tab">Videos</span>
+        </div>
+      </section>
 
-          <input id="search" placeholder="flip a coin" autocomplete="off" />
-
-          <div class="right-icons">
-            <button class="icon-btn">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                <path
-                  d="M12 1v11"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                />
-                <path
-                  d="M19 11a7 7 0 0 1-14 0"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                />
-                <path
-                  d="M5 19h14"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                />
-              </svg>
-            </button>
-
-            <button class="icon-btn">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                <rect
-                  x="3"
-                  y="3"
-                  width="8"
-                  height="8"
-                  stroke="currentColor"
-                  stroke-width="2"
-                />
-                <rect
-                  x="13"
-                  y="3"
-                  width="8"
-                  height="8"
-                  stroke="currentColor"
-                  stroke-width="2"
-                />
-                <rect
-                  x="3"
-                  y="13"
-                  width="8"
-                  height="8"
-                  stroke="currentColor"
-                  stroke-width="2"
-                />
-                <rect
-                  x="13"
-                  y="13"
-                  width="8"
-                  height="8"
-                  stroke="currentColor"
-                  stroke-width="2"
-                />
-              </svg>
-            </button>
+      <section class="game-card" aria-label="Coin flip game">
+        <div class="game-heading">
+          <div>
+            <h1>Coin flip</h1>
+            <p>A simple 50/50 toss to help you decide.</p>
+          </div>
+          <div class="game-heading-actions">
+            <a class="tool-link" href="spin.html">Number wheel</a>
+            <span class="odds-pill">50 / 50</span>
           </div>
         </div>
 
-        <nav class="tabs">
-          <a href="#">All</a><a href="#">News</a><a href="#">Images</a>
-          <a href="#">Videos</a><a href="#">Shopping</a><a href="#">More</a>
-        </nav>
-      </section>
-
-      <section class="card">
-        <div class="coin-wrap">
-          <div id="coin" class="coin" role="img">
-            <div class="face front">
-              <div class="face-inner">H</div>
-            </div>
-            <div class="face back">
-              <div class="face-inner">T</div>
-            </div>
+        <div class="coin-stage">
+          <div id="coin" class="coin" role="img" aria-label="Coin ready to flip">
+            <div class="face front"><span class="face-letter">H</span><span class="face-caption">HEADS</span></div>
+            <div class="face back"><span class="face-letter">T</span><span class="face-caption">TAILS</span></div>
           </div>
-
-          <div id="cheatBadge" class="cheat-badge"></div>
+          <div class="coin-shadow" aria-hidden="true"></div>
         </div>
 
         <div class="result-area">
-          <div id="resultText" class="result">&nbsp;</div>
-          <button id="flipBtn" class="btn">Flip</button>
+          <p id="resultText" class="result" aria-live="polite">Ready for a flip?</p>
+          <button id="flipBtn" class="action-button" type="button">
+            <span>Flip coin</span>
+          </button>
         </div>
       </section>
     </main>
-
-    <div class="google-btn-wrap">
-      <button class="google-btn" onclick="window.location.href='spin.html'">
-        Wheel Spinner
-      </button>
-    </div>
 
     <script src="script.js"></script>
   </body>
